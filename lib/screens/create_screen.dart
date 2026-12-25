@@ -167,6 +167,11 @@ class _CreateScreenState extends State<CreateScreen> {
           File('${dir.path}/frase_${DateTime.now().millisecondsSinceEpoch}.png');
       await file.writeAsBytes(bytes);
       await Share.shareXFiles([XFile(file.path)]);
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Não foi possível compartilhar. Tente novamente.')));
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
