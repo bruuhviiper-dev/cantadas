@@ -21,7 +21,7 @@ class ShareHelper {
   }
 
   static Future<void> share(String text) async {
-    await Share.share(text);
+    await SharePlus.instance.share(ShareParams(text: text));
   }
 
   static Future<void> copy(String text) async {
@@ -44,6 +44,6 @@ class ShareHelper {
         return;
       }
     } catch (_) {}
-    await Share.share(text);
+    await SharePlus.instance.share(ShareParams(text: text));
   }
 }

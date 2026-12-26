@@ -128,7 +128,7 @@ Future<void> shareVerseImage(GlobalKey key) async {
   final file = File(
       '${dir.path}/mensagem_${DateTime.now().millisecondsSinceEpoch}.png');
   await file.writeAsBytes(bytes);
-  await Share.shareXFiles([XFile(file.path)]);
+  await SharePlus.instance.share(ShareParams(files: [XFile(file.path)]));
   await RatePrompt.registerPositiveAction();
 }
 
@@ -191,7 +191,7 @@ Future<void> sendVerseImageToWhatsApp(GlobalKey key, String text) async {
   await file.writeAsBytes(bytes);
   final ok = await ShareHelper.sendImageToWhatsApp(file.path, text);
   if (!ok) {
-    await Share.shareXFiles([XFile(file.path)], text: text);
+    await SharePlus.instance.share(ShareParams(files: [XFile(file.path)], text: text));
   }
 }
 
