@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import '../data/models.dart';
 import '../screens/create_screen.dart';
 import '../services/app_state.dart';
+import '../services/rate_prompt.dart';
 import 'share_helper.dart';
 import 'verse_image.dart';
 
@@ -40,8 +41,11 @@ class VerseTile extends StatelessWidget {
                   tooltip: 'Favoritar',
                   icon: Icon(fav ? Icons.favorite : Icons.favorite_border,
                       color: fav ? const Color(0xFFE11D48) : null),
-                  onPressed: () =>
-                      context.read<AppState>().toggleFavorite(verse),
+                  onPressed: () {
+                    final wasFav = context.read<AppState>().isFavorite(verse.id);
+                    context.read<AppState>().toggleFavorite(verse);
+                    if (!wasFav) RatePrompt.registerPositiveAction(context: context);
+                  },
                 ),
                 IconButton(
                   tooltip: 'Editar',
@@ -72,7 +76,10 @@ class VerseTile extends StatelessWidget {
                 IconButton(
                   tooltip: 'Compartilhar imagem',
                   icon: const Icon(Icons.share_rounded),
-                  onPressed: () => renderAndShareVerse(context, verse),
+                  onPressed: () {
+                    renderAndShareVerse(context, verse);
+                    RatePrompt.registerPositiveAction(context: context);
+                  },
                 ),
               ],
             ),
