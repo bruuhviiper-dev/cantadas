@@ -166,7 +166,7 @@ class _CreateScreenState extends State<CreateScreen> {
       final file =
           File('${dir.path}/frase_${DateTime.now().millisecondsSinceEpoch}.png');
       await file.writeAsBytes(bytes);
-      await SharePlus.instance.share(ShareParams(files: [XFile(file.path)]));
+      await Share.shareXFiles([XFile(file.path)]);
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -750,7 +750,7 @@ class _CreateScreenState extends State<CreateScreen> {
             onPressed: () {
               final t = _controller.text.trim();
               if (t.isNotEmpty) {
-                SharePlus.instance.share(ShareParams(text: t));
+                Share.share(t);
               }
             },
             icon: const Icon(Icons.text_fields_rounded),
