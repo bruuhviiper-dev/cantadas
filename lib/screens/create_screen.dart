@@ -68,6 +68,7 @@ class _Format {
 class _CreateScreenState extends State<CreateScreen> {
   final _controller = TextEditingController();
   final _cardKey = GlobalKey();
+  final _scrollController = ScrollController();
 
   int _bg = 0;
   int _format = 0;
@@ -132,6 +133,7 @@ class _CreateScreenState extends State<CreateScreen> {
   @override
   void dispose() {
     _controller.dispose();
+    _scrollController.dispose();
     super.dispose();
   }
 
@@ -303,6 +305,7 @@ class _CreateScreenState extends State<CreateScreen> {
       bottomNavigationBar: const BannerPlaceholder(),
       appBar: AppBar(title: const Text('Criar (Editor)')),
       body: ListView(
+        controller: _scrollController,
         padding: EdgeInsets.fromLTRB(
             16, 12, 16, 28 + MediaQuery.of(context).padding.bottom),
         children: [
